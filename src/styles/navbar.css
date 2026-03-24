@@ -1,0 +1,446 @@
+
+/* ============================================
+   HOLIDAY TRIP — NAVBAR STYLES
+   File: src/styles/navbar.css
+   Covers: Top white bar + teal nav menu
+   Both are fixed so page scrolls under them
+============================================ */
+
+/* ── Navbar Wrapper ── */
+.navbar {
+  position:   fixed;
+  top:        0;
+  left:       0;
+  right:      0;
+  z-index:    var(--z-navbar);
+  background: var(--clr-white);
+  border-bottom: 1px solid var(--clr-mid-gray);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ── Inner Row ── */
+.navbar__inner {
+  display:         flex;
+  align-items:     center;
+  gap:             var(--space-4);
+  height:          var(--navbar-height);
+  max-width:       var(--max-width);
+  margin-inline:   auto;
+  padding-inline:  var(--container-px);
+}
+
+/* ── Logo ── */
+.navbar__logo {
+  flex-shrink: 0;
+  display:     flex;
+  align-items: center;
+}
+
+.navbar__logo-img {
+  height:     48px;
+  width:      auto;
+  object-fit: contain;
+}
+
+/* ── Support ── */
+.navbar__support {
+  display:     flex;
+  align-items: center;
+  gap:         var(--space-2);
+  flex-shrink: 0;
+}
+
+.navbar__support-avatar {
+  width:         40px;
+  height:        40px;
+  border-radius: var(--radius-full);
+  object-fit:    cover;
+  border:        2px solid var(--clr-teal-light);
+}
+
+.navbar__support-text {
+  display:        flex;
+  flex-direction: column;
+  line-height:    1.2;
+}
+
+.navbar__support-label {
+  font-size:   var(--fs-xs);
+  color:       var(--txt-muted);
+  font-weight: var(--fw-medium);
+}
+
+.navbar__support-phone {
+  font-size:   var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color:       var(--txt-primary);
+  transition:  var(--transition-fast);
+}
+
+.navbar__support-phone:hover {
+  color: var(--clr-teal);
+}
+
+/* ── Search Bar ── */
+.navbar__search {
+  display:     flex;
+  align-items: center;
+  flex:        1;
+  max-width:   340px;
+  border:      1.5px solid var(--clr-mid-gray);
+  border-radius: var(--radius-full);
+  overflow:    hidden;
+  background:  var(--bg-white);
+  transition:  var(--transition-fast);
+}
+
+.navbar__search:focus-within {
+  border-color: var(--clr-teal);
+  box-shadow:   0 0 0 3px rgba(42, 168, 168, 0.12);
+}
+
+.navbar__search-input {
+  flex:           1;
+  border:         none;
+  outline:        none;
+  padding:        var(--space-2) var(--space-4);
+  font-size:      var(--fs-sm);
+  font-family:    var(--font-body);
+  color:          var(--txt-primary);
+  background:     transparent;
+}
+
+.navbar__search-btn {
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  width:           38px;
+  height:          38px;
+  background:      var(--clr-teal);
+  color:           var(--clr-white);
+  border:          none;
+  cursor:          pointer;
+  border-radius:   0 var(--radius-full) var(--radius-full) 0;
+  transition:      var(--transition-fast);
+  flex-shrink:     0;
+}
+
+.navbar__search-btn:hover {
+  background: var(--clr-teal-dark);
+}
+
+/* ── Auth Buttons ── */
+.navbar__auth {
+  display:     flex;
+  align-items: center;
+  gap:         var(--space-3);
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.navbar__login-btn {
+  display:       flex;
+  align-items:   center;
+  gap:           var(--space-1);
+  padding:       var(--space-2) var(--space-4);
+  font-size:     var(--fs-sm);
+  font-weight:   var(--fw-medium);
+  color:         var(--txt-primary);
+  border:        1.5px solid var(--clr-mid-gray);
+  border-radius: var(--radius-full);
+  background:    transparent;
+  transition:    var(--transition-fast);
+  white-space:   nowrap;
+}
+
+.navbar__login-btn:hover {
+  border-color: var(--clr-teal);
+  color:        var(--clr-teal);
+  background:   var(--clr-teal-light);
+}
+
+.navbar__signup-btn {
+  display:         flex;
+  align-items:     center;
+  gap:             var(--space-1);
+  padding:         var(--space-2) var(--space-4);
+  font-size:       var(--fs-sm);
+  font-weight:     var(--fw-medium);
+  color:           var(--clr-white);
+  background:      var(--clr-teal);
+  border:          1.5px solid var(--clr-teal);
+  border-radius:   var(--radius-full);
+  transition:      var(--transition-fast);
+  white-space:     nowrap;
+}
+
+.navbar__signup-btn:hover {
+  background:   var(--clr-teal-dark);
+  border-color: var(--clr-teal-dark);
+  color:        var(--clr-white);
+}
+
+/* ── Logged-in User Button ── */
+.navbar__user {
+  position: relative;
+}
+
+.navbar__user-btn {
+  display:       flex;
+  align-items:   center;
+  gap:           var(--space-2);
+  padding:       var(--space-2) var(--space-3);
+  border:        1.5px solid var(--clr-mid-gray);
+  border-radius: var(--radius-full);
+  background:    transparent;
+  cursor:        pointer;
+  transition:    var(--transition-fast);
+  font-family:   var(--font-body);
+}
+
+.navbar__user-btn:hover {
+  border-color: var(--clr-teal);
+  background:   var(--clr-teal-light);
+}
+
+.navbar__user-avatar {
+  width:            32px;
+  height:           32px;
+  border-radius:    var(--radius-full);
+  background:       var(--clr-teal);
+  color:            var(--clr-white);
+  display:          flex;
+  align-items:      center;
+  justify-content:  center;
+  font-size:        var(--fs-sm);
+  font-weight:      var(--fw-bold);
+  flex-shrink:      0;
+}
+
+.navbar__user-name {
+  font-size:   var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color:       var(--txt-primary);
+  max-width:   80px;
+  overflow:    hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Dropdown ── */
+.navbar__dropdown {
+  position:      absolute;
+  top:           calc(100% + 8px);
+  right:         0;
+  min-width:     200px;
+  background:    var(--bg-white);
+  border:        1px solid var(--clr-mid-gray);
+  border-radius: var(--radius-lg);
+  box-shadow:    var(--shadow-xl);
+  overflow:      hidden;
+  z-index:       var(--z-dropdown);
+  animation:     dropdownIn 0.15s ease;
+}
+
+@keyframes dropdownIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.navbar__dropdown-header {
+  display:        flex;
+  flex-direction: column;
+  padding:        var(--space-4);
+  border-bottom:  1px solid var(--clr-light-gray);
+  background:     var(--clr-teal-light);
+}
+
+.navbar__dropdown-name {
+  font-size:   var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color:       var(--txt-primary);
+}
+
+.navbar__dropdown-email {
+  font-size: var(--fs-xs);
+  color:     var(--txt-muted);
+  margin-top: 2px;
+}
+
+.navbar__dropdown-item {
+  display:      flex;
+  align-items:  center;
+  gap:          var(--space-2);
+  width:        100%;
+  padding:      var(--space-3) var(--space-4);
+  font-size:    var(--fs-sm);
+  color:        var(--txt-secondary);
+  background:   transparent;
+  border:       none;
+  text-align:   left;
+  cursor:       pointer;
+  transition:   var(--transition-fast);
+  font-family:  var(--font-body);
+}
+
+.navbar__dropdown-item:hover {
+  background: var(--clr-light-gray);
+  color:      var(--clr-teal);
+}
+
+.navbar__dropdown-logout {
+  border-top: 1px solid var(--clr-light-gray);
+  color:      var(--clr-red);
+}
+
+.navbar__dropdown-logout:hover {
+  background: #fff5f5;
+  color:      var(--clr-red-dark);
+}
+
+/* ── Hamburger (mobile) ── */
+.navbar__hamburger {
+  display:        none;
+  flex-direction: column;
+  gap:            5px;
+  padding:        var(--space-2);
+  background:     transparent;
+  border:         none;
+  cursor:         pointer;
+  margin-left:    auto;
+}
+
+.navbar__hamburger-line {
+  display:       block;
+  width:         24px;
+  height:        2px;
+  background:    var(--txt-primary);
+  border-radius: var(--radius-full);
+  transition:    var(--transition-base);
+}
+
+/* ── Mobile Panel ── */
+.navbar__mobile-panel {
+  padding:       var(--space-4);
+  border-top:    1px solid var(--clr-light-gray);
+  display:       flex;
+  flex-direction: column;
+  gap:           var(--space-3);
+}
+
+.navbar__mobile-search {
+  display:       flex;
+  border:        1.5px solid var(--clr-mid-gray);
+  border-radius: var(--radius-full);
+  overflow:      hidden;
+}
+
+.navbar__mobile-search .navbar__search-input {
+  flex: 1;
+}
+
+.navbar__mobile-auth {
+  display: flex;
+  gap:     var(--space-3);
+}
+
+.navbar__mobile-auth .navbar__login-btn,
+.navbar__mobile-auth .navbar__signup-btn {
+  flex: 1;
+  justify-content: center;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .navbar__support,
+  .navbar__search,
+  .navbar__auth {
+    display: none;
+  }
+
+  .navbar__hamburger {
+    display: flex;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar__logo-img {
+    height: 38px;
+  }
+}
+
+
+
+/* ============================================
+   Add these rules to src/styles/navbar.css
+   (append at the bottom of that file)
+   NavMenu — teal bar below white navbar
+============================================ */
+
+/* ── NavMenu Wrapper ── */
+.navmenu {
+  position:   fixed;
+  top:        var(--navbar-height);   /* sits just below the white navbar */
+  left:       0;
+  right:      0;
+  z-index:    calc(var(--z-navbar) - 1);
+  background: var(--bg-teal-nav);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+.navmenu__inner {
+  max-width:      var(--max-width);
+  margin-inline:  auto;
+  padding-inline: var(--container-px);
+  height:         var(--navmenu-height);
+  display:        flex;
+  align-items:    center;
+}
+
+/* ── Link List ── */
+.navmenu__list {
+  display:   flex;
+  align-items: center;
+  gap:       var(--space-1);
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;          /* hide scrollbar on mobile */
+  -ms-overflow-style: none;
+}
+
+.navmenu__list::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Individual Link ── */
+.navmenu__link {
+  display:       block;
+  padding:       var(--space-2) var(--space-3);
+  font-size:     var(--fs-sm);
+  font-weight:   var(--fw-medium);
+  color:         rgba(255, 255, 255, 0.88);
+  border-radius: var(--radius-md);
+  white-space:   nowrap;
+  transition:    var(--transition-fast);
+  letter-spacing: 0.01em;
+}
+
+.navmenu__link:hover {
+  color:      var(--clr-white);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ── Active Link ── */
+.navmenu__link--active {
+  color:      var(--clr-white) !important;
+  font-weight: var(--fw-semibold);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .navmenu__link {
+    font-size: var(--fs-xs);
+    padding:   var(--space-2) var(--space-2);
+  }
+}

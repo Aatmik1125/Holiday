@@ -1,0 +1,26 @@
+/* ============================================
+   HOLIDAY TRIP — ROOT CSS ENTRY POINT
+   File: src/index.css
+   This is imported once in main.jsx
+   It pulls in all style modules in order
+============================================ */
+
+/* 1. Design tokens — must be first */
+@import './styles/variables.css';
+
+/* 2. Global resets & base styles */
+@import './styles/global.css';
+
+/* 3. Component-level styles */
+@import './styles/navbar.css';
+@import './styles/hero.css';
+@import './styles/cards.css';
+@import './styles/searchbox.css';
+@import './styles/hotdeals.css';
+@import './styles/contact.css';
+@import './styles/auth.css';
+@import './styles/booking.css';
+@import './styles/footer.css';
+
+/* 4. Responsive — always last so it can override everything */
+@import './styles/responsive.css';

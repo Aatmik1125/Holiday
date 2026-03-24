@@ -1,0 +1,96 @@
+// ============================================
+//  HOLIDAY TRIP — CARS MOCK DATA
+//  File: src/data/cars.js
+//  Used by: RentACarPage
+// ============================================
+
+export const cars = [
+  {
+    id:         'swift-dzire',
+    name:       'Swift Dzire',
+    location:   'Pune, India',
+    rating:     4.5,
+    reviews:    320,
+    pricePerDay: 1499,
+    image:      '/images/cars/swift-dzire.jpg',
+    type:       'Sedan',
+    seats:      5,
+    fuel:       'Petrol',
+    transmission: 'Manual',
+    features:   ['AC', 'Music System', 'Power Windows', 'Central Locking'],
+  },
+  {
+    id:         'toyota-fortuner',
+    name:       'Toyota Fortuner',
+    location:   'Mumbai',
+    rating:     4.8,
+    reviews:    540,
+    pricePerDay: 3999,
+    image:      '/images/cars/toyota-fortuner.jpg',
+    type:       'SUV',
+    seats:      7,
+    fuel:       'Diesel',
+    transmission: 'Automatic',
+    features:   ['AC', '4WD', 'Sunroof', 'Leather Seats', 'GPS'],
+  },
+  {
+    id:         'hyundai-creta',
+    name:       'Hyundai Creta',
+    location:   'Bangalore',
+    rating:     4.6,
+    reviews:    890,
+    pricePerDay: 2499,
+    image:      '/images/cars/hyundai-creta.jpg',
+    type:       'SUV',
+    seats:      5,
+    fuel:       'Petrol',
+    transmission: 'Automatic',
+    features:   ['AC', 'Sunroof', 'Touchscreen', 'Reverse Camera'],
+  },
+  {
+    id:         'tata-nexon',
+    name:       'Tata Nexon',
+    location:   'Goa',
+    rating:     4.2,
+    reviews:    410,
+    pricePerDay: 1899,
+    image:      '/images/cars/tata-nexon.jpg',
+    type:       'Compact SUV',
+    seats:      5,
+    fuel:       'Petrol',
+    transmission: 'Manual',
+    features:   ['AC', 'Touchscreen', 'Bluetooth', 'Power Windows'],
+  },
+  {
+    id:         'mahindra-thar',
+    name:       'Mahindra Thar',
+    location:   'Jaipur',
+    rating:     4.7,
+    reviews:    670,
+    pricePerDay: 3499,
+    image:      '/images/cars/mahindra-thar.jpg',
+    type:       'Off-Road',
+    seats:      4,
+    fuel:       'Diesel',
+    transmission: 'Manual',
+    features:   ['4WD', 'Convertible Top', 'Off-Road', 'Heavy Duty'],
+  },
+  {
+    id:         'swift',
+    name:       'Swift',
+    location:   'Solapur',
+    rating:     4.7,
+    reviews:    280,
+    pricePerDay: 2499,
+    image:      '/images/cars/swift-dzire.jpg',
+    type:       'Hatchback',
+    seats:      5,
+    fuel:       'Petrol',
+    transmission: 'Manual',
+    features:   ['AC', 'Music System', 'Power Steering', 'Airbags'],
+  },
+];
+
+export const getCarById = (id) => cars.find((c) => c.id === id) || null;
+
+export default cars;

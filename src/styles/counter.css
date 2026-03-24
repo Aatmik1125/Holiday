@@ -1,0 +1,96 @@
+/* =========================================
+   COUNTER COMPONENT
+   ========================================= */
+
+.counter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.counter:last-child {
+  border-bottom: none;
+}
+
+/* --- Labels --- */
+.counter__labels {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.counter__label {
+  font-family: var(--font-primary);
+  font-size: 0.925rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.counter__sublabel {
+  font-family: var(--font-primary);
+  font-size: 0.775rem;
+  color: var(--color-text-muted);
+}
+
+/* --- Controls row --- */
+.counter__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+/* --- Value display --- */
+.counter__value {
+  font-family: var(--font-primary);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  min-width: 24px;
+  text-align: center;
+}
+
+/* --- +/- Buttons --- */
+.counter__btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--color-primary);
+  background-color: transparent;
+  color: var(--color-primary);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease,
+              transform 0.1s ease;
+  padding: 0;
+}
+
+.counter__btn:hover:not(:disabled) {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.counter__btn:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.counter__btn:disabled {
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* --- Disabled whole counter --- */
+.counter--disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
